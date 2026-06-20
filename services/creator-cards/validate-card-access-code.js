@@ -1,5 +1,6 @@
 const { throwAppError, ERROR_CODE } = require('@app-core/errors');
 const { CreatorCardMessages } = require('@app/messages');
+const CHAR_CODES = require('../utils/constants');
 
 module.exports = function validateCardAccessCode(data) {
   if (data.access_type === 'private' && !data.access_code) {
@@ -16,9 +17,9 @@ module.exports = function validateCardAccessCode(data) {
     const isAlphanumeric = [...code].every((char) => {
       const c = char.charCodeAt(0);
       return (
-        (c >= 65 && c <= 90) || // A-Z
-        (c >= 97 && c <= 122) || // a-z
-        (c >= 48 && c <= 57) // 0-9
+        (c >= CHAR_CODES.A_UPPER && c <= CHAR_CODES.Z_UPPER) ||
+        (c >= CHAR_CODES.A_LOWER && c <= CHAR_CODES.Z_LOWER) ||
+        (c >= CHAR_CODES.ZERO && c <= CHAR_CODES.NINE)
       );
     });
 
