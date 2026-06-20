@@ -7,8 +7,9 @@ module.exports = {
   ACCESS_FORBIDDEN_NO_CODE: 'This card is private. An access code is required.',
   ACCESS_FORBIDDEN_INVALID_CODE: 'Invalid access code.',
   ACCESS_CODE_INVALID: 'access_code must be exactly 6 alphanumeric characters.',
-  INVALID_TITLE: 'title must contain letters or numbers to generate a slug.',
+  INVALID_TITLE: 'title must contain letters or numbers.',
   INVALID_SLUG: 'slug can only contain letters, numbers, hyphens and underscores.',
   AMOUNT_INVALID: 'amount must be an integer value.',
   LINK_URL_INVALID: 'Link URL must start with http:// or https://.',
+  CREATOR_REF_REQUIRED: 'creator_reference is required and must contain letters or numbers.',
 };

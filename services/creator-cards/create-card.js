@@ -7,6 +7,7 @@ const validateCardAccessCode = require('./validate-card-access-code');
 const createCardWithUniqueSlug = require('./create-card-with-unique-slug');
 const resolveCardSlug = require('./resolve-card-slug');
 const mapCardResponse = require('./map-card-response');
+const validateCardRequiredFields = require('./validate-card-required-fields');
 
 const spec = `root {
   title string<trim|minLength:3|maxLength:100>
@@ -35,6 +36,7 @@ const parsedSpec = validator.parse(spec);
 async function createCard(serviceData, options = {}) {
   const validatedData = validator.validate(serviceData, parsedSpec);
 
+  validateCardRequiredFields(validatedData);
   validateCardSlug(validatedData.slug);
   validateCardLinks(validatedData.links);
   validateCardServiceRates(validatedData.service_rates);
